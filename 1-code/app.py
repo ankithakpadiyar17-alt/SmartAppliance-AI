@@ -9,7 +9,23 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
+import plotly.io as pio
 from plotly.subplots import make_subplots
+
+# Configure unified dark-charcoal Plotly template matching Stitch DESIGN.md
+_aetheris_template = go.layout.Template(
+    layout=go.Layout(
+        paper_bgcolor="#151821",
+        plot_bgcolor="#151821",
+        font=dict(family="Inter, sans-serif", color="#F2F4F8", size=12),
+        xaxis=dict(gridcolor="#262B38", zerolinecolor="#262B38", linecolor="#262B38"),
+        yaxis=dict(gridcolor="#262B38", zerolinecolor="#262B38", linecolor="#262B38"),
+        legend=dict(bgcolor="rgba(21,24,33,0.8)", bordercolor="#262B38", borderwidth=1),
+        colorway=["#A78BFA", "#34D399", "#FBBF24", "#F87171", "#60A5FA", "#C4B5FD"],
+    )
+)
+pio.templates["aetheris_dark"] = _aetheris_template
+pio.templates.default = "aetheris_dark"
 from sklearn.ensemble import RandomForestClassifier, IsolationForest
 from sklearn.preprocessing import LabelEncoder, StandardScaler
 from sklearn.model_selection import (
@@ -42,10 +58,10 @@ METADATA_COLS = [
 ]
 
 FAULT_COLORS = {
-    "Working":  "#2ecc71",
-    "Heating":  "#e74c3c",
-    "Bearings": "#3498db",
-    "Motor":    "#9b59b6",
+    "Working":  "#34D399",
+    "Heating":  "#F87171",
+    "Bearings": "#60A5FA",
+    "Motor":    "#A78BFA",
 }
 
 FAULT_ICONS = {
@@ -57,68 +73,111 @@ FAULT_ICONS = {
 
 # Refrigerator health labels (binary: healthy vs faulty).
 FRIDGE_COLORS = {
-    "Normal":      "#3498db",
-    "Malfunction": "#e74c3c",
+    "Normal":      "#34D399",
+    "Malfunction": "#F87171",
 }
 FRIDGE_ICONS = {
     "Normal":      "✅",
     "Malfunction": "⚠️",
 }
 
-# ── Styling ───────────────────────────────────────────────────────────────────
+# ── Styling (Aetheris AI — Stitch Editorial Dark-Tech) ───────────────────────
 st.markdown("""
 <style>
-    /* Main headers */
-    .main-header {
-        font-size: 2.6rem;
-        font-weight: 800;
-        color: #1a1a2e;
-        margin-bottom: 0;
-        line-height: 1.15;
-    }
-    .sub-header {
-        font-size: 1.1rem;
-        color: #6c757d;
-        margin-top: 0.3rem;
-        margin-bottom: 2rem;
-    }
-    /* Section titles */
-    .section-title {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: #1a1a2e;
-        border-left: 4px solid #7c4dff;
-        padding-left: 0.75rem;
-        margin: 1.5rem 0 0.8rem 0;
-    }
-    /* Fault badges */
-    .fault-card {
-        border-radius: 10px;
-        padding: 12px 16px;
-        margin-bottom: 10px;
-    }
-    /* Sidebar styling */
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
-    }
-    [data-testid="stSidebar"] * {
-        color: #e0e0e0 !important;
-    }
-    [data-testid="stSidebar"] .stRadio label {
-        font-size: 0.95rem;
-        padding: 6px 0;
-    }
-    /* Metric overrides */
-    [data-testid="stMetricValue"] {
-        font-size: 1.9rem !important;
-        font-weight: 700 !important;
-    }
-    [data-testid="stMetricLabel"] {
-        font-size: 0.85rem !important;
-        color: #6c757d !important;
-    }
-    /* Divider */
-    hr { border-color: #e9ecef; }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap');
+
+:root {
+    --bg-canvas: #0E1014;
+    --bg-elevated: #151821;
+    --bg-card: #1C202B;
+    --border-hairline: #262B38;
+    --text-primary: #F2F4F8;
+    --text-muted: #98A1B3;
+    --violet: #A78BFA;
+    --violet-soft: #C4B5FD;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-primary);
+}
+
+.stApp {
+    background-color: var(--bg-canvas);
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Main headers */
+.main-header {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 2.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 0;
+    line-height: 1.15;
+}
+.sub-header {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+    margin-bottom: 1.75rem;
+}
+/* Section titles */
+.section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    border-left: 3px solid var(--violet);
+    padding-left: 0.75rem;
+    margin: 1.5rem 0 0.85rem 0;
+}
+/* Fault badges */
+.fault-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+}
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+    background-color: var(--bg-elevated);
+    border-right: 1px solid var(--border-hairline);
+}
+[data-testid="stSidebar"] * {
+    color: var(--text-primary);
+}
+[data-testid="stSidebar"] .stRadio label {
+    font-size: 0.92rem;
+    padding: 4px 0;
+}
+/* Metric overrides */
+[data-testid="stMetric"] {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+[data-testid="stMetricValue"] {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 1.65rem !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary) !important;
+}
+[data-testid="stMetricLabel"] {
+    font-size: 0.82rem !important;
+    color: var(--text-muted) !important;
+}
+/* Divider */
+hr { border-color: var(--border-hairline); }
 </style>
 """, unsafe_allow_html=True)
 
